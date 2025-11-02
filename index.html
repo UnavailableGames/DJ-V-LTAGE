@@ -1,0 +1,368 @@
+<!--
+DJ VØLTAGE - Single-file website (index.html)
+Drop this file into the root of a GitHub Pages repo (e.g. docs/index.html or master branch) and enable GitHub Pages.
+
+Features:
+- Responsive dark one-page layout
+- SVG logo with a lightning bolt replacing the Ø stroke
+- Animated hero (glow + subtle background waves)
+- Music/release section with Spotify embed placeholder
+- Stereo visual/panning demo block (visualization useful for demo tracks)
+- Gallery placeholder, events list, contact form (mailto fallback)
+- Social links and footer
+- No external JS frameworks required (pure HTML/CSS/vanilla JS)
+
+How to use:
+1. Save this file as index.html
+2. Push to a GitHub repo and enable Pages (or drop into docs/ folder)
+3. Replace placeholders (Spotify embed URL, social links, images)
+4. Replace the SVG logo with exported PNG/SVG if you prefer
+
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DJ VØLTAGE — Official</title>
+  <meta name="description" content="DJ VØLTAGE — dark, bass-driven electronic music. Official site.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050505;
+      --panel:#0b0b0b;
+      --muted:#9aa0a6;
+      --accent:#00e6ff; /* electric cyan */
+      --white:#ffffff;
+      --glow: 0 10px 40px rgba(0,230,255,0.06), 0 2px 6px rgba(0,0,0,0.6);
+      --max-width:1180px;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#070707 60%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.4;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:40px 20px}
+
+    /* Hero */
+    .hero{min-height:78vh;display:flex;align-items:center;justify-content:center;position:relative;padding:40px 0}
+    .hero-inner{display:flex;gap:48px;align-items:center;width:100%;max-width:1180px}
+    .hero-left{flex:1}
+    .hero-right{flex:1;display:flex;align-items:center;justify-content:center}
+
+    /* SVG logo card */
+    .logo-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:18px;box-shadow:var(--glow)}
+    .logo-svg{width:calc(100% - 10px);max-width:520px;height:auto;display:block}
+
+    h1{font-size:28px;font-weight:700;margin:0 0 14px}
+    p.lead{color:var(--muted);margin:0 0 22px}
+
+    .btn-row{display:flex;gap:12px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:12px 18px;border-radius:10px;color:var(--white);cursor:pointer;text-decoration:none;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#7cf1ff);color:#000;border:0}
+
+    /* subtle animated background wave */
+    .wave-bg{position:absolute;inset:0;pointer-events:none;opacity:0.12}
+    .wave{position:absolute;left:50%;transform:translateX(-50%);width:1600px;height:1600px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(0,230,255,0.08), transparent 20%), radial-gradient(circle at 70% 70%, rgba(0,150,255,0.04), transparent 25%);filter:blur(60px)}
+    .wave.wave-2{transform:translateX(-30%);top:10%;opacity:0.08}
+    .wave.wave-1{transform:translateX(-70%);bottom:10%;opacity:0.06}
+
+    /* Music section */
+    section{padding:60px 0}
+    .section-title{font-size:18px;font-weight:700;margin-bottom:18px}
+    .music-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .release-card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .sp-embed{width:100%;height:380px;border-radius:8px;border:0}
+
+    /* stereo visualizer */
+    .stereo-box{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:12px}
+    .stereo-track{display:flex;gap:12px;align-items:center}
+    .speaker{width:64px;height:64px;border-radius:8px;background:#0d0d0d;border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center}
+    .visual{flex:1;height:12px;background:linear-gradient(90deg,#000,#1a1a1a);border-radius:8px;position:relative;overflow:hidden}
+    .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),#6ef3ff);width:10%}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+    /* Events */
+    .events{display:flex;flex-direction:column;gap:12px}
+    .event{padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:8px;background:#0b0b0b;border:1px solid rgba(255,255,255,0.04);color:var(--white);margin-bottom:8px}
+
+    footer{padding:24px 0;color:var(--muted)}
+
+    /* small screens */
+    @media (max-width:880px){
+      .hero-inner{flex-direction:column-reverse;padding-top:20px}
+      .music-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:420px){
+      .gallery{grid-template-columns:1fr}
+      h1{font-size:22px}
+    }
+
+    /* small animations */
+    .glow-pulse{animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{0%{filter:drop-shadow(0 0 0 rgba(0,230,255,0))}50%{filter:drop-shadow(0 20px 60px rgba(0,230,255,0.08))}100%{filter:drop-shadow(0 0 0 rgba(0,230,255,0))}}
+
+  </style>
+</head>
+<body>
+
+  <div class="wave-bg" aria-hidden="true">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+  </div>
+
+  <header class="container">
+    <nav style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;gap:12px;align-items:center">
+        <!-- Small inline SVG logo as nav-icon -->
+        <svg width="46" height="46" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="160" height="160" rx="26" fill="#070707"/>
+          <g transform="translate(20,24)" fill="white">
+            <text x="0" y="80" font-family="Montserrat, Arial" font-size="66" font-weight="800">DJ</text>
+            <!-- stylized O with lightning bolt -->
+            <g transform="translate(78,32)">
+              <circle cx="26" cy="8" r="26" stroke="white" stroke-width="6" fill="none"></circle>
+              <!-- lightning bolt replacing the diagonal stroke of Ø -->
+              <path d="M10 0 L6 18 L16 18 L8 34 L28 8 L18 8 Z" fill="white" transform="scale(0.8) translate(2,0)"></path>
+            </g>
+          </g>
+        </svg>
+        <div style="font-weight:700">DJ VØLTAGE</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn" href="#music">Music</a>
+        <a class="btn" href="#gallery">Gallery</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <div class="logo-card">
+            <!-- Large SVG Logo with lightning bolt in Ø -->
+            <svg class="logo-svg" viewBox="0 0 1200 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DJ VØLTAGE logo">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="white" stop-opacity="0.98" />
+                  <stop offset="100%" stop-color="white" stop-opacity="0.98" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="transparent"/>
+              <text x="50" y="160" font-family="Montserrat, Arial" font-size="128" font-weight="900" fill="url(#g1)">DJ V</text>
+              <!-- Custom Ø: circle + lightning bolt -->
+              <g transform="translate(330,40)">
+                <circle cx="90" cy="70" r="68" stroke="white" stroke-width="18" fill="none"></circle>
+                <!-- lightning bolt in the Ø, aligned diagonally -->
+                <path d="M82 18 L64 86 L92 86 L72 138 L132 48 L102 48 Z" fill="white"></path>
+              </g>
+              <text x="520" y="160" font-family="Montserrat, Arial" font-size="128" font-weight="900" fill="url(#g1)">LTAGE</text>
+            </svg>
+            <div style="margin-top:18px">
+              <h1>DJ VØLTAGE</h1>
+              <p class="lead">Dark, bass-driven electronic music — tension, energy and raw power for the club and car.</p>
+              <div class="btn-row">
+                <a class="btn primary" href="#music">Listen Now</a>
+                <a class="btn" href="#contact">Booking</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <!-- Placeholder for hero visual: album art / spectrogram -->
+          <div style="width:340px;height:340px;border-radius:18px;background:linear-gradient(180deg,#080808,#0b0b0b);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03)">
+            <div style="width:300px;height:300px;border-radius:14px;background-image:conic-gradient(rgba(0,230,255,0.02), transparent);display:flex;align-items:center;justify-content:center">
+              <!-- simple speaker icon -->
+              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9V15H7L12 20V4L7 9H3Z" fill="rgba(255,255,255,0.12)"/>
+                <circle cx="17.5" cy="12" r="3.5" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="container">
+        <div class="section-title">Music</div>
+        <div class="music-grid">
+          <div>
+            <div class="release-card">
+              <h3 style="margin-top:0">Audio — Demo Play</h3>
+              <p class="lead">Jumpstyle / heavy bass demo for club and car systems.</p>
+              <!-- Replace with your Spotify embed -->
+              <iframe class="sp-embed" src="https://open.spotify.com/embed/track/REPLACE_WITH_YOUR_TRACK" allow="encrypted-media"></iframe>
+            </div>
+            <div style="height:18px"></div>
+            <div class="release-card">
+              <h4 style="margin:0 0 8px">Stereo Test</h4>
+              <p class="lead" style="margin-bottom:8px">Quick panning & left-right test for speakers.</p>
+              <div class="stereo-box">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="speaker" id="left-speaker">L</div>
+                  <div style="flex:1">
+                    <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Panning Visualizer</div>
+                    <div class="visual" id="pbar"><div class="bar" id="bar"></div></div>
+                  </div>
+                  <div class="speaker" id="right-speaker">R</div>
+                </div>
+                <div style="display:flex;justify-content:flex-end"><button class="btn" id="pan-start">Start Panning Demo</button></div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="release-card">
+              <h4 style="margin-top:0">Follow</h4>
+              <p style="color:var(--muted);margin-bottom:14px">Get updates on new releases & shows</p>
+              <div style="display:flex;gap:8px">
+                <a class="btn" href="#">Spotify</a>
+                <a class="btn" href="#">TikTok</a>
+                <a class="btn" href="#">Instagram</a>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <div class="release-card">
+              <h4 style="margin-top:0">Latest</h4>
+              <p style="color:var(--muted);margin-bottom:8px">Turn It Up — 2025</p>
+              <p style="color:var(--muted);margin-bottom:0">Plug Me In — 2025</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">Gallery</div>
+        <div class="gallery">
+          <img src="https://picsum.photos/seed/1/800/600" alt="gallery">
+          <img src="https://picsum.photos/seed/2/800/600" alt="gallery">
+          <img src="https://picsum.photos/seed/3/800/600" alt="gallery">
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <div class="section-title">Events</div>
+        <div class="events">
+          <div class="event"><div>2025-11-10 — Club Neon (Stockholm)</div><div style="color:var(--muted)">TBA</div></div>
+          <div class="event"><div>2025-12-05 — Private Show</div><div style="color:var(--muted)">TBA</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">Contact / Booking</div>
+        <div class="contact-grid">
+          <div class="contact-form release-card">
+            <label style="font-weight:700">Send a message</label>
+            <input placeholder="Your name" id="c_name">
+            <input placeholder="Email or contact" id="c_email">
+            <textarea placeholder="Message" rows="6" id="c_msg"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn primary" id="send-btn">Send</button></div>
+            <p style="color:var(--muted);font-size:13px;margin-top:8px">Or email: <a href="mailto:hello@djvoltage.example" style="color:var(--accent);text-decoration:none">hello@djvoltage.example</a></p>
+          </div>
+
+          <aside class="release-card">
+            <h4 style="margin-top:0">Press Kit</h4>
+            <p style="color:var(--muted);margin-bottom:12px">Download logo, hi-res photos and short bio</p>
+            <div style="display:flex;gap:8px"><a class="btn" href="#">Download ZIP</a><a class="btn" href="#">Bio (PDF)</a></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div style="display:flex;gap:12px;align-items:center">
+        <svg width="34" height="34" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="160" height="160" rx="26" fill="#070707"/>
+          <g transform="translate(20,24)" fill="white">
+            <text x="0" y="80" font-family="Montserrat, Arial" font-size="66" font-weight="800">DJ</text>
+            <g transform="translate(78,32)">
+              <circle cx="26" cy="8" r="26" stroke="white" stroke-width="6" fill="none"></circle>
+              <path d="M10 0 L6 18 L16 18 L8 34 L28 8 L18 8 Z" fill="white" transform="scale(0.8) translate(2,0)"></path>
+            </g>
+          </g>
+        </svg>
+        <div>DJ VØLTAGE</div>
+      </div>
+      <div style="color:var(--muted);font-size:13px">© <span id="year"></span> DJ VØLTAGE — All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // panning demo animation
+    const bar = document.getElementById('bar');
+    const left = document.getElementById('left-speaker');
+    const right = document.getElementById('right-speaker');
+    const start = document.getElementById('pan-start');
+    let running = false;
+    let raf;
+
+    function panningLoop(){
+      const t = performance.now()/600; // speed
+      // mix oscillation between 0 and 1
+      const mix = (Math.sin(t)+1)/2;
+      // bar width reflect stereo balance
+      const width = 8 + mix*84; // percent
+      bar.style.width = width + '%';
+      // highlight speakers
+      if(mix < 0.45){ left.style.background = 'linear-gradient(180deg,#0f0f0f,#0a0a0a)'; right.style.background=''; }
+      else if(mix > 0.55){ right.style.background = 'linear-gradient(180deg,#0f0f0f,#0a0a0a)'; left.style.background=''; }
+      else { left.style.background=''; right.style.background=''; }
+      raf = requestAnimationFrame(panningLoop);
+    }
+
+    start.addEventListener('click', ()=>{
+      if(running){ cancelAnimationFrame(raf); start.textContent='Start Panning Demo'; running=false; left.style.background=''; right.style.background=''; bar.style.width='10%'; }
+      else { running=true; start.textContent='Stop Demo'; panningLoop(); }
+    });
+
+    // contact send (mailto fallback)
+    document.getElementById('send-btn').addEventListener('click', ()=>{
+      const name = document.getElementById('c_name').value || 'Anonymous';
+      const email = document.getElementById('c_email').value || '';
+      const msg = document.getElementById('c_msg').value || '';
+      const subject = encodeURIComponent('Booking/Contact from website - ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:hello@djvoltage.example?subject=${subject}&body=${body}`;
+    });
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{ e.preventDefault(); const id = a.getAttribute('href'); if(id==='#') return; document.querySelector(id).scrollIntoView({behavior:'smooth'}); });
+    });
+  </script>
+</body>
+</html>
